@@ -1,4 +1,4 @@
-﻿﻿﻿<!DOCTYPE html>
+﻿﻿﻿﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -950,6 +950,56 @@
   .project-more-wrap[open] summary::after{ transform: rotate(225deg); }
   .project-more-wrap .project-desc{ margin: 10px 0 0; }
 
+  .shot-phone {
+    position: relative;
+    z-index: 1;
+    width: 196px;
+    border-radius: 26px;
+    padding: 8px;
+    background: linear-gradient(160deg, #2b273a, #100e17);
+    border: 1px solid rgba(255,255,255,0.12);
+    box-shadow: 0 22px 48px rgba(0,0,0,0.6), 0 0 28px var(--glow-color, rgba(154,138,251,.15));
+    transition: transform .35s var(--ease);
+  }
+  .shot-phone:hover { transform: translateY(-4px); }
+  .shot-phone img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 19px;
+    object-fit: cover;
+  }
+  .shot-duo-wrap {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 10px;
+  }
+  .shot-duo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+  }
+  .shot-duo .shot-phone { width: 138px; padding: 6px; border-radius: 20px; }
+  .shot-duo .shot-phone img { border-radius: 15px; }
+  .shot-notif {
+    width: 100%;
+    max-width: 288px;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.14);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.55);
+  }
+  .shot-notif img { display: block; width: 100%; height: auto; }
+  @media (max-width: 480px) {
+    .shot-phone { width: 172px; }
+    .shot-duo .shot-phone { width: 122px; }
+    .shot-notif { max-width: 256px; }
+  }
   .project-visual{
     background:
       radial-gradient(circle at 30% 30%, rgba(154,138,251,.06), transparent 70%),
@@ -2065,77 +2115,11 @@ section { transition: opacity 0.3s ease-in-out; }
           </div>
         </div>
 
-        <div class="project-visual" style="--glow-color: rgba(180,142,224,.18);">
+        <div class="project-visual" style="--glow-color: rgba(180,142,224,.22);">
           <div class="glow"></div>
-          <svg viewBox="0 0 320 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <defs>
-              <linearGradient id="phoneGrad1" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#1c2330"/>
-                <stop offset="100%" stop-color="#0e1218"/>
-              </linearGradient>
-              <linearGradient id="screenGrad1" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#1a2330"/>
-                <stop offset="100%" stop-color="#0f1419"/>
-              </linearGradient>
-            </defs>
-            <!-- phone body -->
-            <rect x="80" y="20" width="160" height="320" rx="22" fill="url(#phoneGrad1)" stroke="#2a3340" stroke-width="1.5"/>
-            <!-- screen -->
-            <rect x="90" y="38" width="140" height="284" rx="6" fill="url(#screenGrad1)"/>
-            <!-- notch -->
-            <rect x="140" y="42" width="40" height="6" rx="3" fill="#0a0d10"/>
-            <!-- status bar -->
-            <text x="100" y="62" font-family="JetBrains Mono, monospace" font-size="7" fill="#6b7585">9:41</text>
-            <circle cx="215" cy="60" r="2" fill="#7fd9c4"/>
-
-            <!-- camera viewfinder (top of screen) -->
-            <rect x="100" y="72" width="120" height="100" rx="4" fill="#0a0d10" stroke="#d4a262" stroke-width="1"/>
-            <!-- hand silhouette (gesture) -->
-            <g transform="translate(160 130)">
-              <ellipse cx="0" cy="0" rx="22" ry="30" fill="#1c2330" stroke="#b48ee0" stroke-width="1.5" opacity=".9"/>
-              <!-- fingers -->
-              <rect x="-18" y="-38" width="6" height="20" rx="3" fill="#1c2330" stroke="#b48ee0" stroke-width="1"/>
-              <rect x="-9" y="-44" width="6" height="26" rx="3" fill="#1c2330" stroke="#b48ee0" stroke-width="1"/>
-              <rect x="0" y="-42" width="6" height="24" rx="3" fill="#1c2330" stroke="#b48ee0" stroke-width="1"/>
-              <rect x="9" y="-36" width="6" height="18" rx="3" fill="#1c2330" stroke="#b48ee0" stroke-width="1"/>
-              <!-- detection points -->
-              <circle cx="-15" cy="-30" r="2" fill="#7fd9c4"/>
-              <circle cx="-6" cy="-36" r="2" fill="#7fd9c4"/>
-              <circle cx="3" cy="-34" r="2" fill="#7fd9c4"/>
-              <circle cx="12" cy="-28" r="2" fill="#7fd9c4"/>
-              <circle cx="0" cy="0" r="2" fill="#7fd9c4"/>
-              <!-- detection box -->
-              <rect x="-26" y="-50" width="44" height="60" rx="2" fill="none" stroke="#b48ee0" stroke-width="1" stroke-dasharray="2 2" opacity=".7"/>
-            </g>
-            <!-- scanning line -->
-            <line x1="105" y1="92" x2="215" y2="92" stroke="#b48ee0" stroke-width="1" opacity=".5">
-              <animate attributeName="y1" values="80;165;80" dur="3s" repeatCount="indefinite"/>
-              <animate attributeName="y2" values="80;165;80" dur="3s" repeatCount="indefinite"/>
-            </line>
-
-            <!-- detected label -->
-            <rect x="100" y="184" width="120" height="32" rx="4" fill="#0a0d10" stroke="#b48ee0" stroke-width="1"/>
-            <text x="108" y="198" font-family="JetBrains Mono, monospace" font-size="9" fill="#7fd9c4">DETECTED</text>
-            <text x="108" y="210" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#e6ecf2">Hello</text>
-
-            <!-- transcript area -->
-            <rect x="100" y="226" width="120" height="86" rx="4" fill="#0a0d10" stroke="#1c2330" stroke-width="1"/>
-            <text x="108" y="240" font-family="JetBrains Mono, monospace" font-size="7" fill="#6b7585">TRANSCRIPT</text>
-            <text x="108" y="256" font-family="Inter, sans-serif" font-size="9" fill="#aab3c0">Hello, how are</text>
-            <text x="108" y="268" font-family="Inter, sans-serif" font-size="9" fill="#aab3c0">you today?</text>
-
-            <!-- speak button -->
-            <circle cx="160" cy="296" r="14" fill="#b48ee0"/>
-            <g transform="translate(160 296)">
-              <path d="M -3 -5 L -3 5 M 3 -5 L 3 5 M -3 -5 L 3 -5 M -3 5 L 3 5" stroke="#0a0d10" stroke-width="1.5" fill="none"/>
-              <path d="M 5 -3 Q 7 0 5 3" stroke="#0a0d10" stroke-width="1.5" fill="none"/>
-              <path d="M -5 -3 Q -7 0 -5 3" stroke="#0a0d10" stroke-width="1.5" fill="none"/>
-            </g>
-
-            <!-- side button -->
-            <rect x="78" y="80" width="2" height="30" rx="1" fill="#2a3340"/>
-            <rect x="240" y="100" width="2" height="40" rx="1" fill="#2a3340"/>
-          </svg>
+          <div class="shot-phone">
+            <img src="./public/projects/sign-language.jpg" alt="Algerian Sign Language Translator Android app screenshot" loading="lazy">
+          </div>
         </div>
       </article>
 
@@ -2421,22 +2405,21 @@ section { transition: opacity 0.3s ease-in-out; }
             <a class="btn" href="https://github.com/berbersoft02/SoraniFrenchApp" target="_blank" rel="noopener noreferrer" style="padding: 8px 14px; font-size: 12px;">GitHub: SoraniFrenchApp</a>
           </div>
         </div>
-        <div class="project-visual" style="--glow-color: rgba(127,217,196,.15);">
+        <div class="project-visual" style="--glow-color: rgba(127,217,196,.18);">
           <div class="glow"></div>
-          <svg viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <rect x="46" y="28" width="102" height="184" rx="16" fill="#121622" stroke="#2c334a" stroke-width="1.5"/>
-            <rect x="54" y="46" width="86" height="148" rx="6" fill="#0d111a"/>
-            <text x="97" y="76" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#7fd9c4">SETTI</text>
-            <circle cx="97" cy="116" r="24" fill="none" stroke="#7fd9c4" stroke-width="2" opacity=".7"/>
-            <path d="M97 100 C87 114 85 122 97 130 C109 122 107 114 97 100 Z" fill="#7fd9c4" opacity=".85"/>
-            <rect x="68" y="158" width="58" height="14" rx="7" fill="#1c2436"/>
-            <rect x="172" y="28" width="102" height="184" rx="16" fill="#121622" stroke="#2c334a" stroke-width="1.5"/>
-            <rect x="180" y="46" width="86" height="148" rx="6" fill="#0d111a"/>
-            <text x="223" y="76" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#9a8afb">SORANI/FR</text>
-            <rect x="192" y="96" width="62" height="22" rx="6" fill="#1a1f30" stroke="#9a8afb" stroke-width="1" opacity=".8"/>
-            <rect x="192" y="126" width="62" height="22" rx="6" fill="#1a1f30" stroke="#2c334a" stroke-width="1"/>
-            <rect x="192" y="156" width="62" height="22" rx="6" fill="#1a1f30" stroke="#2c334a" stroke-width="1"/>
-          </svg>
+          <div class="shot-duo-wrap">
+            <div class="shot-duo">
+              <div class="shot-phone">
+                <img src="./public/projects/setti-app.jpg" alt="Setti / Essew Aman hydration tracker app screenshot" loading="lazy">
+              </div>
+              <div class="shot-phone">
+                <img src="./public/projects/sorani-app.jpg" alt="SoraniFrenchApp Android learning app screenshot" loading="lazy">
+              </div>
+            </div>
+            <div class="shot-notif">
+              <img src="./public/projects/setti-notif.jpg" alt="Setti hydration reminder notification screenshot" loading="lazy">
+            </div>
+          </div>
         </div>
       </article>
     </div>
