@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -2585,7 +2585,10 @@ section { transition: opacity 0.3s ease-in-out; }
           </div>
         </div>
 
-        <form class="form" id="contact-form" novalidate>
+        <form class="form" id="contact-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
+          <input type="hidden" name="access_key" value="b69d211c-aa42-4bb0-8f4a-02e5c824eac8">
+          <input type="hidden" name="from_name" value="Portfolio Contact">
+          <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none;">
           <div class="form-row">
             <div class="field">
               <label for="f-name" data-i18n="contact.name_label">Name</label>
@@ -3609,25 +3612,45 @@ section { transition: opacity 0.3s ease-in-out; }
       status.classList.add('error');
       return;
     }
-    var subject = encodeURIComponent(
-      (data.subject ? data.subject + ' ' : '') + 'Portfolio contact from ' + data.name
-    );
-    var body = encodeURIComponent(
-      'From: ' + data.name + ' <' + data.email + '>\n\n' + data.message +
-      '\n\nSent from berbersoft02-portfolio.vercel.app'
-    );
-    var ok = false;
-    try {
-      var w = window.open('mailto:berbersoft@gmail.com?subject=' + subject + '&body=' + body, '_self');
-      ok = !!w;
-    } catch(err){}
-    if(ok){
-      status.textContent = '→ ' + t('form.ok');
-      form.reset();
-    } else {
-      status.textContent = '→ ' + t('form.blocked');
-      status.classList.add('error');
-    }
+    var submitBtn = form.querySelector('button[type="submit"]');
+    var subjectText = (data.subject ? data.subject + ' - ' : '') + 'Portfolio contact from ' + data.name;
+    status.textContent = '→ ' + (document.documentElement.getAttribute('lang') === 'fr' ? 'Envoi en cours…' : 'Sending…');
+    if (submitBtn) submitBtn.disabled = true;
+
+    fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      body: JSON.stringify({
+        access_key: 'b69d211c-aa42-4bb0-8f4a-02e5c824eac8',
+        from_name: 'Portfolio Contact',
+        name: data.name,
+        email: data.email,
+        subject: subjectText,
+        message: data.message,
+        botcheck: form.botcheck && form.botcheck.checked ? true : false
+      })
+    })
+      .then(function(res){ return res.json().then(function(json){ return { ok: res.ok, json: json }; }); })
+      .then(function(result){
+        if (result.ok && result.json && result.json.success) {
+          status.textContent = '→ ' + t('form.ok');
+          status.classList.remove('error');
+          form.reset();
+        } else {
+          status.textContent = '→ ' + t('form.blocked');
+          status.classList.add('error');
+        }
+      })
+      .catch(function(){
+        status.textContent = '→ ' + t('form.blocked');
+        status.classList.add('error');
+      })
+      .finally(function(){
+        if (submitBtn) submitBtn.disabled = false;
+      });
   });
 })();
 </script>
@@ -3788,8 +3811,8 @@ section { transition: opacity 0.3s ease-in-out; }
       "modal.fr_note": `Continuer en français`,
       "form.fill": `Please fill in name, email, and message.`,
       "form.email": `That email looks off. Double-check it?`,
-      "form.ok": `Opening your email client… talk soon!`,
-      "form.blocked": `Email me directly at berbersoft@gmail.com (form handoff blocked).`
+      "form.ok": `Message sent! I'll reply within 24 hours.`,
+      "form.blocked": `Could not send automatically. Email me directly at berbersoft@gmail.com.`
     },
     fr: {
       "nav.profile": `Profil`,
@@ -3922,8 +3945,8 @@ section { transition: opacity 0.3s ease-in-out; }
       "modal.fr_note": `Continuer en français`,
       "form.fill": `Veuillez remplir le nom, l'email et le message.`,
       "form.email": `Cet email semble incorrect. Vérifiez-le ?`,
-      "form.ok": `Ouverture de votre client email… à bientôt !`,
-      "form.blocked": `Envoyez-moi un email directement à berbersoft@gmail.com (transfert bloqué).`
+      "form.ok": `Message envoyé ! Je vous répondrai sous 24 heures.`,
+      "form.blocked": `Envoi impossible. Écrivez-moi directement à berbersoft@gmail.com.`
     }
   };
 
