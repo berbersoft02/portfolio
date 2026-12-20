@@ -23,12 +23,12 @@
   "@type": "Person",
   "name": "Said Ahrikenchikh",
   "jobTitle": "Embedded Systems Engineer",
-  "email": "mailto:Berbersoft@gmail.com",
-  "telephone": "+213 560 117 221",
+  "email": "mailto:berbersoft@gmail.com",
+  "telephone": "+33 7 44 43 44 10",
   "address": {
     "@type": "PostalAddress",
-    "addressLocality": "Tizi Ouzou",
-    "addressCountry": "Algeria"
+    "addressLocality": "Paris",
+    "addressCountry": "France"
   },
   "url": "https://berbersoft02-portfolio.vercel.app/",
   "knowsAbout": ["Embedded Systems", "Embedded AI", "IoT", "Computer Vision", "Android Development"]
@@ -192,6 +192,7 @@
     padding: 8px 13px;
     border-radius: 8px;
     position: relative;
+    white-space: nowrap;
     transition: color .2s var(--ease), background .2s var(--ease);
   }
   .nav-links a:hover{color: var(--text); background: rgba(255,255,255,.04);}
@@ -1152,24 +1153,25 @@
   /* Floating Contact CTA */
   .contact-cta {
     position: fixed;
-    bottom: 24px;
-    right: 24px;
+    bottom: 22px;
+    right: 78px;
     z-index: 900;
-    padding: 12px 24px;
+    padding: 10px 18px;
     background: var(--accent);
     color: #050811;
     font-weight: 700;
-    font-size: 14px;
+    font-size: 13px;
+    text-decoration: none;
     border: none;
-    border-radius: 8px;
+    border-radius: 10px;
     cursor: pointer;
-    box-shadow: 0 4px 20px rgba(0, 240, 255, 0.4);
-    transition: all 0.3s ease;
+    box-shadow: 0 4px 18px rgba(154, 138, 251, 0.35);
+    transition: all 0.25s ease;
     display: flex;
     align-items: center;
     gap: 8px;
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(16px);
     pointer-events: none;
   }
 
@@ -1181,7 +1183,10 @@
 
   .contact-cta:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 30px rgba(0, 240, 255, 0.6);
+    box-shadow: 0 6px 24px rgba(154, 138, 251, 0.55);
+  }
+  @media (max-width: 640px) {
+    .contact-cta { display: none; }
   }
 
   /* ====== back to top ====== */
@@ -1232,7 +1237,7 @@
     .contact-grid{grid-template-columns: 1fr; gap: 40px;}
     .contact-card{padding: 36px 28px;}
   }
-  @media (max-width: 720px){
+  @media (max-width: 960px){
     .nav-links{
       position: fixed; top: var(--nav-h); left: 0; right: 0;
       flex-direction: column; align-items: stretch; gap: 0;
@@ -1480,42 +1485,44 @@ section { transition: opacity 0.3s ease-in-out; }
 
 /* ====== FEATURE 6: COPY EMAIL BUTTON STYLES ====== */
 .copy-email-btn {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 10px 16px;
-  background: rgba(154, 138, 251, 0.1);
-  border: 1px solid rgba(154, 138, 251, 0.3);
+  justify-content: flex-start;
+  text-align: left;
+  width: 100%;
+  gap: 14px;
+  padding: 10px 0;
+  background: transparent;
+  border: none;
   border-radius: 8px;
-  color: var(--accent-bright);
+  color: var(--text);
+  font-family: inherit;
   cursor: pointer;
-  font-size: 14px;
-  font-weight: 500;
-  transition: all 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+  font-size: 14.5px;
+  font-weight: 400;
+  transition: color 0.2s ease;
   position: relative;
 }
 .copy-email-btn:hover {
-  background: rgba(154, 138, 251, 0.2);
-  border-color: var(--accent-bright);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 16px rgba(154, 138, 251, 0.2);
+  color: var(--accent-bright);
+  background: transparent;
+  border: none;
+  transform: none;
+  box-shadow: none;
 }
 .copy-email-btn.copied {
-  background: rgba(194, 188, 210, 0.1);
-  border-color: var(--mint);
-  color: var(--mint);
+  color: var(--accent-bright);
 }
 .copy-email-btn.copied::after {
-  content: '✓ Copied!';
+  content: 'Copied!';
   position: absolute;
-  left: 50%;
-  top: -28px;
-  transform: translateX(-50%);
+  left: 52px;
+  top: -18px;
   background: var(--accent);
   color: #000;
-  padding: 4px 12px;
+  padding: 3px 10px;
   border-radius: 4px;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 600;
   white-space: nowrap;
   animation: copyToast 2s ease-in-out forwards;
@@ -1743,10 +1750,10 @@ section { transition: opacity 0.3s ease-in-out; }
         <svg class="chev" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
       </button>
       <div class="cv-menu" role="menu" aria-label="Download CV">
-        <a role="menuitem" href="./public/cv%20(Anglais)%20(1).pdf" download="Said-Ahrikenchikh-CV-EN.pdf">
+        <a role="menuitem" href="./public/CV_Said_Ahrikenchikh_EN.pdf" download="CV_Said_Ahrikenchikh_EN.pdf">
           <span class="cv-lang">EN</span><span data-i18n="hero.cv_en">English CV</span>
         </a>
-        <a role="menuitem" href="./public/cvFR%20(3).pdf" download="Said-Ahrikenchikh-CV-FR.pdf">
+        <a role="menuitem" href="./public/CV_Said_Ahrikenchikh_FR.pdf" download="CV_Said_Ahrikenchikh_FR.pdf">
           <span class="cv-lang">FR</span><span data-i18n="hero.cv_fr">French CV</span>
         </a>
       </div>
@@ -1794,7 +1801,7 @@ section { transition: opacity 0.3s ease-in-out; }
         </h1>
 
         <p class="hero-sub reveal" style="--d:.15s" data-i18n="hero.sub" data-i18n-html>
-          Architecting embedded systems, on-device AI &amp; real-time IoT. Bare-metal microcontrollers firmware, computer vision, AI and mobile apps.
+          Architecting embedded systems, on-device AI &amp; real-time IoT. Bare-metal microcontroller firmware, computer vision, web and mobile apps.
         </p>
 
         <div class="hero-cta reveal" style="--d:.2s">
@@ -1809,10 +1816,10 @@ section { transition: opacity 0.3s ease-in-out; }
               <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
             </button>
             <div class="cv-menu" role="menu" aria-label="Download CV">
-              <a role="menuitem" href="./public/cv%20(Anglais)%20(1).pdf" download="Said-Ahrikenchikh-CV-EN.pdf">
+              <a role="menuitem" href="./public/CV_Said_Ahrikenchikh_EN.pdf" download="CV_Said_Ahrikenchikh_EN.pdf">
                 <span class="cv-lang">EN</span><span data-i18n="hero.cv_en">English CV</span>
               </a>
-              <a role="menuitem" href="./public/cvFR%20(3).pdf" download="Said-Ahrikenchikh-CV-FR.pdf">
+              <a role="menuitem" href="./public/CV_Said_Ahrikenchikh_FR.pdf" download="CV_Said_Ahrikenchikh_FR.pdf">
                 <span class="cv-lang">FR</span><span data-i18n="hero.cv_fr">French CV</span>
               </a>
             </div>
@@ -1822,15 +1829,15 @@ section { transition: opacity 0.3s ease-in-out; }
         <div class="hero-meta reveal" style="--d:.25s">
           <div class="hero-meta-item">
             <span class="label" data-i18n="hero.based">Based in</span>
-            <span class="val" data-i18n="hero.loc">Tizi Ouzou, Algeria</span>
+            <span class="val" data-i18n="hero.loc">Paris, France</span>
           </div>
           <div class="hero-meta-item">
             <span class="label" data-i18n="hero.open">Open to</span>
-            <span class="val" data-i18n="hero.mobility">EU · Remote · Relocation</span>
+            <span class="val" data-i18n="hero.mobility">Internship · Apprenticeship · Remote</span>
           </div>
           <div class="hero-meta-item">
             <span class="label" data-i18n="hero.email">Email</span>
-            <a class="val" href="mailto:Berbersoft@gmail.com">Berbersoft@gmail.com</a>
+            <a class="val" href="mailto:berbersoft@gmail.com">berbersoft@gmail.com</a>
           </div>
         </div>
 
@@ -1842,10 +1849,10 @@ section { transition: opacity 0.3s ease-in-out; }
           <a href="https://www.linkedin.com/in/said-ahrikenchikh" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
           </a>
-          <a href="mailto:Berbersoft@gmail.com" class="social-link" aria-label="Email" title="Email">
+          <a href="mailto:berbersoft@gmail.com" class="social-link" aria-label="Email" title="Email">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
           </a>
-          <a href="tel:+213560117221" class="social-link" aria-label="Phone" title="Phone">
+          <a href="tel:+33744434410" class="social-link" aria-label="Phone" title="Phone">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
           </a>
         </div>
@@ -1868,25 +1875,24 @@ section { transition: opacity 0.3s ease-in-out; }
 
     <div class="sheet reveal" style="--d:.1s">
       <p data-i18n="about.p1" data-i18n-html>
-        I hold a <strong>Master's degree in Integrated Systems Electronics</strong> from
-        UMMTO, Algeria recognized at <strong>Level 7 of the European Qualifications
-        Framework</strong> through an ENIC-NARIC certificate. My focus areas are
-        <strong>embedded systems, embedded AI, and IoT</strong>.
+        I hold a <strong>Master's degree in Embedded Systems Electronics</strong> from
+        UMMTO, Algeria, recognized at <strong>Level 7 of the European Qualifications
+        Framework</strong> through an ENIC-NARIC certificate. I am starting my
+        <strong>Mastère 1 in Mobile Development &amp; IoT at ESGI Paris</strong> in January 2027.
       </p>
       <p data-i18n="about.p2" data-i18n-html>
-        I've completed hands-on projects spanning microcontrollers, computer vision,
-        native Android development, and machine learning for real-time sign language
-        translation and physical system monitoring. I like work that touches both
-        silicon and software the constraints make the design sharper.
+        I've built hands-on projects spanning microcontrollers, computer vision,
+        native Android apps, and real-time web platforms. I like work that touches both
+        silicon and software, where constraints make the design sharper.
       </p>
 
       <div class="meta-row">
         <div class="meta-item"><span class="k" data-i18n="about.age_k">Age</span><span class="v">24</span></div>
-        <div class="meta-item"><span class="k" data-i18n="about.loc_k">Location</span><span class="v" data-i18n="about.loc_v">Abizar Village, Tizi Ouzou</span></div>
-        <div class="meta-item"><span class="k" data-i18n="about.email_k">Email</span><span class="v">Berbersoft@gmail.com</span></div>
-        <div class="meta-item"><span class="k" data-i18n="about.phone_k">Phone</span><span class="v">+213 560 117 221</span></div>
-        <div class="meta-item"><span class="k" data-i18n="about.status_k">Status</span><span class="v" data-i18n="about.status_v">Open to opportunities</span></div>
-        <div class="meta-item"><span class="k" data-i18n="about.mob_k">Mobility</span><span class="v" data-i18n="about.mob_v">EU · Remote · Relocation</span></div>
+        <div class="meta-item"><span class="k" data-i18n="about.loc_k">Location</span><span class="v" data-i18n="about.loc_v">Paris, France</span></div>
+        <div class="meta-item"><span class="k" data-i18n="about.email_k">Email</span><span class="v">berbersoft@gmail.com</span></div>
+        <div class="meta-item"><span class="k" data-i18n="about.phone_k">Phone</span><span class="v">+33 7 44 43 44 10</span></div>
+        <div class="meta-item"><span class="k" data-i18n="about.status_k">Status</span><span class="v" data-i18n="about.status_v">Seeking internship / apprenticeship</span></div>
+        <div class="meta-item"><span class="k" data-i18n="about.mob_k">Mobility</span><span class="v" data-i18n="about.mob_v">Paris · Île-de-France · Remote</span></div>
       </div>
     </div>
   </div>
@@ -1947,12 +1953,15 @@ section { transition: opacity 0.3s ease-in-out; }
           <span class="chip">Next.js 15</span>
           <span class="chip">React 19</span>
           <span class="chip">TypeScript</span>
+          <span class="chip">JavaScript</span>
+          <span class="chip">HTML5 Canvas</span>
+          <span class="chip">CSS3</span>
           <span class="chip">Tailwind CSS</span>
           <span class="chip" data-i18n="s.chip.android">Android (Kotlin/Java)</span>
           <span class="chip">Jetpack Compose</span>
           <span class="chip">CameraX</span>
-          <span class="chip">Material Design 3</span>
-          <span class="chip">MVVM Architecture</span>
+          <span class="chip">Vercel / Netlify</span>
+          <span class="chip">Cloudinary</span>
         </div>
       </div>
 
@@ -1962,17 +1971,19 @@ section { transition: opacity 0.3s ease-in-out; }
           <span class="tag">R4</span>
         </div>
         <div class="chips">
+          <span class="chip">C</span>
           <span class="chip">C++</span>
-          <span class="chip">Python</span>
+          <span class="chip">JavaScript</span>
           <span class="chip">Node.js</span>
           <span class="chip">Kotlin</span>
+          <span class="chip">Java</span>
+          <span class="chip">Python</span>
           <span class="chip">MATLAB</span>
           <span class="chip">Simulink</span>
           <span class="chip">Proteus</span>
+          <span class="chip">VS Code</span>
           <span class="chip">Git</span>
-          <span class="chip">Vercel</span>
-          <span class="chip">Netlify</span>
-          <span class="chip">Cloudinary</span>
+          <span class="chip">Linux</span>
         </div>
       </div>
     </div>
@@ -2316,6 +2327,104 @@ section { transition: opacity 0.3s ease-in-out; }
           </svg>
         </div>
       </article>
+
+      <!-- Project 3: FISHAO Reborn -->
+      <article class="project reveal fade-in-up" style="--d:.12s" data-border-beam>
+        <div aria-hidden="true" class="mk-beam-glow"></div>
+        <div aria-hidden="true" class="mk-beam-ring"></div>
+        <div class="project-info">
+          <div class="project-head">
+            <span class="dot"></span>
+            <span class="year">2026</span>
+            <span>|</span>
+            <span data-i18n="p3.type">Personal project</span>
+          </div>
+          <h3 class="project-title" data-i18n="p3.title">FISHAO Reborn (Multiplayer Web Game)</h3>
+          <div class="project-org" data-i18n="p3.org">Real-time browser fishing game with mobile support</div>
+          <ul class="project-desc">
+            <li data-i18n="p3.d1">Real-time multiplayer fishing game running in desktop and mobile browsers, built with Node.js, JavaScript (ES Modules), HTML5 Canvas, and Python on a Linux VPS.</li>
+            <li data-i18n="p3.d2" data-i18n-html>Live demo available at <a href="https://fishao.site" target="_blank" rel="noopener noreferrer" style="color: var(--accent-bright); text-decoration: underline;">fishao.site</a>.</li>
+          </ul>
+          <div class="project-tags">
+            <span class="project-tag">Node.js</span>
+            <span class="project-tag">JavaScript</span>
+            <span class="project-tag">HTML5 Canvas</span>
+            <span class="project-tag">Python</span>
+            <span class="project-tag">Linux VPS</span>
+          </div>
+          <div style="margin-top: 14px;">
+            <a class="btn btn-solid" href="https://fishao.site" target="_blank" rel="noopener noreferrer" style="padding: 8px 16px; font-size: 12.5px;" data-i18n="p3.cta">Play live demo</a>
+          </div>
+        </div>
+        <div class="project-visual" style="--glow-color: rgba(154,138,251,.16);">
+          <div class="glow"></div>
+          <svg viewBox="0 0 340 240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="24" y="24" width="292" height="192" rx="14" fill="#101521" stroke="#2c334a" stroke-width="1.5"/>
+            <rect x="24" y="24" width="292" height="30" rx="14" fill="#161d2e"/>
+            <circle cx="44" cy="39" r="4" fill="#e87a6e"/>
+            <circle cx="58" cy="39" r="4" fill="#d4a262"/>
+            <circle cx="72" cy="39" r="4" fill="#7fd9c4"/>
+            <text x="170" y="42" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#a49db5">fishao.site</text>
+            <path d="M24 148 Q95 128 170 148 T316 148 L316 202 Q316 216 302 216 L38 216 Q24 216 24 202 Z" fill="#14293d"/>
+            <path d="M24 166 Q100 152 170 168 T316 164" fill="none" stroke="#7fd9c4" stroke-width="1.5" opacity=".5"/>
+            <path d="M24 186 Q110 174 190 188 T316 184" fill="none" stroke="#9a8afb" stroke-width="1.5" opacity=".4"/>
+            <line x1="210" y1="74" x2="152" y2="146" stroke="#c2bcd2" stroke-width="1.5"/>
+            <circle cx="152" cy="146" r="5" fill="#e87a6e"/>
+            <path d="M98 178 Q118 164 138 178 Q118 192 98 178 Z" fill="#7fd9c4" opacity=".85"/>
+            <polygon points="136,178 148,170 148,186" fill="#7fd9c4" opacity=".85"/>
+            <circle cx="109" cy="176" r="2" fill="#0a0d10"/>
+            <text x="48" y="88" font-family="JetBrains Mono, monospace" font-size="10" fill="#9a8afb">ONLINE · LIVE</text>
+            <text x="48" y="106" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#a49db5">HTML5 Canvas + SSE</text>
+          </svg>
+        </div>
+      </article>
+
+      <!-- Project 4: Setti & SoraniFrenchApp -->
+      <article class="project reveal fade-in-up" style="--d:.16s" data-border-beam>
+        <div aria-hidden="true" class="mk-beam-glow"></div>
+        <div aria-hidden="true" class="mk-beam-ring"></div>
+        <div class="project-info">
+          <div class="project-head">
+            <span class="dot"></span>
+            <span class="year">2025-2026</span>
+            <span>|</span>
+            <span data-i18n="p4.type">Personal Android apps</span>
+          </div>
+          <h3 class="project-title" data-i18n="p4.title">Setti &amp; SoraniFrenchApp</h3>
+          <div class="project-org" data-i18n="p4.org">Native Kotlin apps built for accessibility and learning</div>
+          <ul class="project-desc">
+            <li data-i18n="p4.d1" data-i18n-html><strong>Setti:</strong> voice-assisted Android app (Kotlin, Jetpack Compose) for daily hydration reminders designed for seniors.</li>
+            <li data-i18n="p4.d2" data-i18n-html><strong>SoraniFrenchApp:</strong> offline Android app (Kotlin) helping Sorani Kurdish speakers learn French.</li>
+          </ul>
+          <div class="project-tags">
+            <span class="project-tag">Android</span>
+            <span class="project-tag">Kotlin</span>
+            <span class="project-tag">Jetpack Compose</span>
+            <span class="project-tag">Offline</span>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top: 14px;">
+            <a class="btn" href="https://github.com/berbersoft02/Setti" target="_blank" rel="noopener noreferrer" style="padding: 8px 14px; font-size: 12px;">GitHub: Setti</a>
+            <a class="btn" href="https://github.com/berbersoft02/SoraniFrenchApp" target="_blank" rel="noopener noreferrer" style="padding: 8px 14px; font-size: 12px;">GitHub: SoraniFrenchApp</a>
+          </div>
+        </div>
+        <div class="project-visual" style="--glow-color: rgba(127,217,196,.15);">
+          <div class="glow"></div>
+          <svg viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="46" y="28" width="102" height="184" rx="16" fill="#121622" stroke="#2c334a" stroke-width="1.5"/>
+            <rect x="54" y="46" width="86" height="148" rx="6" fill="#0d111a"/>
+            <text x="97" y="76" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#7fd9c4">SETTI</text>
+            <circle cx="97" cy="116" r="24" fill="none" stroke="#7fd9c4" stroke-width="2" opacity=".7"/>
+            <path d="M97 100 C87 114 85 122 97 130 C109 122 107 114 97 100 Z" fill="#7fd9c4" opacity=".85"/>
+            <rect x="68" y="158" width="58" height="14" rx="7" fill="#1c2436"/>
+            <rect x="172" y="28" width="102" height="184" rx="16" fill="#121622" stroke="#2c334a" stroke-width="1.5"/>
+            <rect x="180" y="46" width="86" height="148" rx="6" fill="#0d111a"/>
+            <text x="223" y="76" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#9a8afb">SORANI/FR</text>
+            <rect x="192" y="96" width="62" height="22" rx="6" fill="#1a1f30" stroke="#9a8afb" stroke-width="1" opacity=".8"/>
+            <rect x="192" y="126" width="62" height="22" rx="6" fill="#1a1f30" stroke="#2c334a" stroke-width="1"/>
+            <rect x="192" y="156" width="62" height="22" rx="6" fill="#1a1f30" stroke="#2c334a" stroke-width="1"/>
+          </svg>
+        </div>
+      </article>
     </div>
   </div>
 </section>
@@ -2328,13 +2437,19 @@ section { transition: opacity 0.3s ease-in-out; }
         <div class="eyebrow"><span class="dot"></span><span data-i18n="edu.eyebrow">Education</span></div>
         <h2 class="sec-title" data-i18n="edu.title">Academic path</h2>
       </div>
-      <div class="sec-tag">// 2020 → 2025</div>
+      <div class="sec-tag" data-i18n="edu.span">// 2020 to 2027</div>
     </div>
 
     <div class="timeline">
       <div class="t-item reveal fade-in-up">
+        <div class="t-year">2027</div>
+        <div class="t-title" data-i18n="edu.esgi">Mastère 1 in Mobile Development &amp; IoT</div>
+        <div class="t-sub" data-i18n="edu.esgi_sub">École Supérieure de Génie Informatique (ESGI), Paris, France (January 2027 intake)</div>
+      </div>
+
+      <div class="t-item reveal fade-in-up" style="--d:.08s">
         <div class="t-year">2025</div>
-        <div class="t-title" data-i18n="edu.master">Master's Integrated Systems Electronics</div>
+        <div class="t-title" data-i18n="edu.master">Master's Embedded Systems Electronics</div>
         <div class="t-sub" data-i18n="edu.univ">Mouloud Mammeri University of Tizi Ouzou (UMMTO), Algeria</div>
         <div class="t-note" data-i18n="edu.note" data-i18n-html>
           ENIC-NARIC comparability certificate: <strong>Level 7 (Master)</strong> of the
@@ -2344,16 +2459,16 @@ section { transition: opacity 0.3s ease-in-out; }
         </div>
       </div>
 
-      <div class="t-item reveal fade-in-up" style="--d:.1s">
+      <div class="t-item reveal fade-in-up" style="--d:.16s">
         <div class="t-year">2023</div>
         <div class="t-title" data-i18n="edu.bachelor">Bachelor's Electronics</div>
         <div class="t-sub" data-i18n="edu.univ">Mouloud Mammeri University of Tizi Ouzou (UMMTO), Algeria</div>
       </div>
 
-      <div class="t-item reveal fade-in-up" style="--d:.2s">
+      <div class="t-item reveal fade-in-up" style="--d:.24s">
         <div class="t-year">2020</div>
         <div class="t-title" data-i18n="edu.bac">Baccalaureate Mathematics</div>
-        <div class="t-sub" data-i18n="edu.school">Frère Aitbata Secondary School, Timizart</div>
+        <div class="t-sub" data-i18n="edu.school">Frère Atabeta High School, Timizart</div>
       </div>
     </div>
   </div>
@@ -2380,10 +2495,9 @@ section { transition: opacity 0.3s ease-in-out; }
       <div class="info-card reveal" style="--d:.1s">
         <h3 data-i18n="info.mobility">Mobility</h3>
         <p data-i18n="info.mobility_desc" data-i18n-html>
-          Open to relocation across <strong>Europe</strong> France, Germany,
-          Netherlands and other EU member states. Comfortable completing the
-          necessary visa and residence permit procedures. Also open to
-          <strong>fully remote</strong> roles.
+          Based in <strong>Paris, France</strong> from January 2027. Available for
+          <strong>internships, apprenticeships, and remote</strong> opportunities across
+          <strong>Europe</strong> (France, Germany, Netherlands, and other EU countries).
         </p>
       </div>
     </div>
@@ -2401,10 +2515,10 @@ section { transition: opacity 0.3s ease-in-out; }
     <div class="contact-card reveal" style="--d:.1s">
       <div class="contact-grid">
         <div class="contact-left">
-          <h2 data-i18n="contact.left_title">Open to embedded, embedded-AI and IoT roles.</h2>
+          <h2 data-i18n="contact.left_title">Open to internships, apprenticeships, and engineering roles.</h2>
           <p data-i18n="contact.left_desc" data-i18n-html>
-            Whether you have a position, a freelance project, or just want to
-            talk shop about a microcontroller you can't bring to life drop a
+            Whether you have a role, a freelance project, or just want to
+            talk shop about a microcontroller you can't bring to life, drop a
             line. I usually reply within 24 hours.
           </p>
 
@@ -2415,16 +2529,16 @@ section { transition: opacity 0.3s ease-in-out; }
               </span>
               <span>
                 <span class="channel-label" data-i18n="contact.email_label">Email</span>
-                <span class="channel-val">Berbersoft@gmail.com</span>
+                <span class="channel-val">berbersoft@gmail.com</span>
               </span>
             </button>
-            <a class="channel" href="tel:+213560117221">
+            <a class="channel" href="tel:+33744434410">
               <span class="channel-icon">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
               </span>
               <span>
                 <span class="channel-label" data-i18n="contact.phone_label">Phone</span>
-                <span class="channel-val">+213 560 117 221</span>
+                <span class="channel-val">+33 7 44 43 44 10</span>
               </span>
             </a>
             <a class="channel" href="https://berbersoft02-portfolio.vercel.app/" target="_blank" rel="noopener">
@@ -2442,7 +2556,7 @@ section { transition: opacity 0.3s ease-in-out; }
               </span>
               <span>
                 <span class="channel-label" data-i18n="contact.loc_label">Location</span>
-                <span class="channel-val" data-i18n="contact.loc_val">Abizar Village, Tizi Ouzou, Algeria</span>
+                <span class="channel-val" data-i18n="contact.loc_val">Boulevard du Montparnasse, Paris, France</span>
               </span>
             </div>
             <a class="channel" href="https://github.com/berbersoft02" target="_blank" rel="noopener noreferrer">
@@ -2466,8 +2580,8 @@ section { transition: opacity 0.3s ease-in-out; }
           </div>
 
           <div style="display:flex; gap:10px; flex-wrap: wrap; margin-top: 28px;">
-            <a class="btn btn-solid" href="./public/cvFR%20(3).pdf" download>CV (FR)</a>
-            <a class="btn" href="./public/cv%20(Anglais)%20(1).pdf" download>CV (EN)</a>
+            <a class="btn btn-solid" href="./public/CV_Said_Ahrikenchikh_FR.pdf" download="CV_Said_Ahrikenchikh_FR.pdf">CV (FR)</a>
+            <a class="btn" href="./public/CV_Said_Ahrikenchikh_EN.pdf" download="CV_Said_Ahrikenchikh_EN.pdf">CV (EN)</a>
           </div>
         </div>
 
@@ -3504,7 +3618,7 @@ section { transition: opacity 0.3s ease-in-out; }
     );
     var ok = false;
     try {
-      var w = window.open('mailto:Berbersoft@gmail.com?subject=' + subject + '&body=' + body, '_self');
+      var w = window.open('mailto:berbersoft@gmail.com?subject=' + subject + '&body=' + body, '_self');
       ok = !!w;
     } catch(err){}
     if(ok){
@@ -3532,7 +3646,7 @@ section { transition: opacity 0.3s ease-in-out; }
       <button type="button" class="lang-opt" data-lang="fr">
         <span class="flag" aria-hidden="true">🇫🇷</span>
         <span class="name">Français</span>
-        <span class="note" data-i18n="modal.fr_note">Continue in French</span>
+        <span class="note" data-i18n="modal.fr_note">Continuer en français</span>
       </button>
     </div>
   </div>
@@ -3554,30 +3668,30 @@ section { transition: opacity 0.3s ease-in-out; }
       "hero.status": `Available · Embedded · Embedded AI · IoT`,
       "hero.kicker": `master's · UMMTO`,
       "hero.title": `<span style="font-weight: 800; color: var(--text); text-shadow: 0 0 40px rgba(154, 138, 251, 0.5);">Embedded Systems<br>Electronics</span><br>\n          <span class="gradient-text">Engineer</span> &amp; <span class="gradient-text">Innovator.</span>`,
-      "hero.sub": `Architecting embedded systems, on-device AI &amp; real-time IoT. Bare-metal microcontrollers firmware, computer vision, AI and mobile apps.`,
+      "hero.sub": `Architecting embedded systems, on-device AI &amp; real-time IoT. Bare-metal microcontroller firmware, computer vision, web and mobile apps.`,
       "hero.cta_contact": `Get in touch`,
       "hero.cta_cv": `Download CV`,
       "hero.cv_en": `English CV`,
       "hero.cv_fr": `French CV`,
       "hero.based": `Based in`,
-      "hero.loc": `Tizi Ouzou, Algeria`,
+      "hero.loc": `Paris, France`,
       "hero.open": `Open to`,
-      "hero.mobility": `EU · Remote · Relocation`,
+      "hero.mobility": `Internship · Apprenticeship · Remote`,
       "hero.email": `Email`,
       "hero.hint": `scroll to explore · drag the scene to rotate`,
       "about.eyebrow": `About`,
       "about.title": `Engineer by training, builder by nature.`,
-      "about.p1": `I hold a <strong>Master's degree in Integrated Systems Electronics</strong> from UMMTO, Algeria recognized at <strong>Level 7 of the European Qualifications Framework</strong> through an ENIC-NARIC certificate. My focus areas are <strong>embedded systems, embedded AI, and IoT</strong>.`,
-      "about.p2": `I've completed hands-on projects spanning microcontrollers, computer vision, native Android development, and machine learning for real-time sign language translation and physical system monitoring. I like work that touches both silicon and software the constraints make the design sharper.`,
+      "about.p1": `I hold a <strong>Master's degree in Embedded Systems Electronics</strong> from UMMTO, Algeria, recognized at <strong>Level 7 of the European Qualifications Framework</strong> through an ENIC-NARIC certificate. I am starting my <strong>Mastère 1 in Mobile Development &amp; IoT at ESGI Paris</strong> in January 2027.`,
+      "about.p2": `I've built hands-on projects spanning microcontrollers, computer vision, native Android apps, and real-time web platforms. I like work that touches both silicon and software, where constraints make the design sharper.`,
       "about.age_k": `Age`,
       "about.loc_k": `Location`,
-      "about.loc_v": `Abizar Village, Tizi Ouzou`,
+      "about.loc_v": `Paris, France`,
       "about.email_k": `Email`,
       "about.phone_k": `Phone`,
       "about.status_k": `Status`,
-      "about.status_v": `Open to opportunities`,
+      "about.status_v": `Seeking internship / apprenticeship`,
       "about.mob_k": `Mobility`,
-      "about.mob_v": `EU · Remote · Relocation`,
+      "about.mob_v": `Paris · Île-de-France · Remote`,
       "skills.eyebrow": `Stack`,
       "skills.title": `Technical toolkit`,
       "skills.tag": `// four domains, one workflow`,
@@ -3598,7 +3712,7 @@ section { transition: opacity 0.3s ease-in-out; }
       "projects.title": `Selected work`,
       "projects.tag": `// real builds, real constraints`,
       "p1.type": `Master's thesis`,
-      "p1.title": `Real-time Sign Language Translation`,
+      "p1.title": `Algerian Sign Language Translator (Bidirectional)`,
       "p1.org": `UMMTO National "Innovative Project" label, score 19/20`,
       "p1.d1": `Native Android app with an on-device AI model for real-time recognition of sign language gestures through the smartphone camera, with text output and speech synthesis.`,
       "p1.d2": `Trained and optimized the model for live detection, tuning the latency / accuracy trade-off for practical use.`,
@@ -3613,6 +3727,17 @@ section { transition: opacity 0.3s ease-in-out; }
       "p2.m1": `sensor accuracy`,
       "p2.m2": `PWM control`,
       "p2.m3": `speed error`,
+      "p3.type": `Personal project`,
+      "p3.title": `FISHAO Reborn (Multiplayer Web Game)`,
+      "p3.org": `Real-time browser fishing game with mobile support`,
+      "p3.d1": `Real-time multiplayer fishing game running in desktop and mobile browsers, built with Node.js, JavaScript (ES Modules), HTML5 Canvas, and Python on a Linux VPS.`,
+      "p3.d2": `Live demo available at <a href="https://fishao.site" target="_blank" rel="noopener noreferrer" style="color: var(--accent-bright); text-decoration: underline;">fishao.site</a>.`,
+      "p3.cta": `Play live demo`,
+      "p4.type": `Personal Android apps`,
+      "p4.title": `Setti &amp; SoraniFrenchApp`,
+      "p4.org": `Native Kotlin apps built for accessibility and learning`,
+      "p4.d1": `<strong>Setti:</strong> voice-assisted Android app (Kotlin, Jetpack Compose) for daily hydration reminders designed for seniors.`,
+      "p4.d2": `<strong>SoraniFrenchApp:</strong> offline Android app (Kotlin) helping Sorani Kurdish speakers learn French.`,
       "p2.type": `Bachelor's project`,
       "p2.title": `Connected Weather Station &amp; Motor Speed Control`,
       "p2.org": `UMMTO autonomous sensing + real-time control`,
@@ -3620,48 +3745,51 @@ section { transition: opacity 0.3s ease-in-out; }
       "p2.d2": `Modeled and implemented a servo control system on <strong>Arduino</strong> with a speed sensor and <strong>PWM controller</strong> to hold constant speed under varying loads.`,
       "edu.eyebrow": `Education`,
       "edu.title": `Academic path`,
-      "edu.master": `Master's Integrated Systems Electronics`,
+      "edu.span": `// 2020 to 2027`,
+      "edu.esgi": `Mastère 1 in Mobile Development &amp; IoT`,
+      "edu.esgi_sub": `École Supérieure de Génie Informatique (ESGI), Paris, France (January 2027 intake)`,
+      "edu.master": `Master's Embedded Systems Electronics`,
       "edu.univ": `Mouloud Mammeri University of Tizi Ouzou (UMMTO), Algeria`,
       "edu.note": `ENIC-NARIC comparability certificate: <strong>Level 7 (Master)</strong> of the European Qualifications Framework, granting access to doctoral studies and the job market in the field. Master's project scored 19/20 and received the national "Innovative Project" label.`,
       "edu.bachelor": `Bachelor's Electronics`,
       "edu.bac": `Baccalaureate Mathematics`,
-      "edu.school": `Frère Aitbata Secondary School, Timizart`,
+      "edu.school": `Frère Atabeta High School, Timizart`,
       "info.eyebrow": `Languages &amp; mobility`,
       "info.title": `Where I can work, and how I talk.`,
       "info.languages": `Languages`,
       "info.native": `Native`,
       "info.proficient": `Proficient`,
       "info.mobility": `Mobility`,
-      "info.mobility_desc": `Open to relocation across <strong>Europe</strong> France, Germany, Netherlands and other EU member states. Comfortable completing the necessary visa and residence permit procedures. Also open to <strong>fully remote</strong> roles.`,
+      "info.mobility_desc": `Based in <strong>Paris, France</strong> from January 2027. Available for <strong>internships, apprenticeships, and remote</strong> opportunities across <strong>Europe</strong> (France, Germany, Netherlands, and other EU countries).`,
       "contact.eyebrow": `Contact`,
       "contact.title": `Let's build something together.`,
-      "contact.left_title": `Open to embedded, embedded-AI and IoT roles.`,
-      "contact.left_desc": `Whether you have a position, a freelance project, or just want to talk shop about a microcontroller you can't bring to life drop a line. I usually reply within 24 hours.`,
+      "contact.left_title": `Open to internships, apprenticeships, and engineering roles.`,
+      "contact.left_desc": `Whether you have a role, a freelance project, or just want to talk shop about a microcontroller you can't bring to life, drop a line. I usually reply within 24 hours.`,
       "contact.email_label": `Email`,
       "contact.phone_label": `Phone`,
       "contact.web_label": `Web`,
       "contact.loc_label": `Location`,
-      "contact.loc_val": `Abizar Village, Tizi Ouzou, Algeria`,
+      "contact.loc_val": `Boulevard du Montparnasse, Paris, France`,
       "contact.name_label": `Name`,
       "contact.name_ph": `Your name`,
       "contact.email_label2": `Email`,
       "contact.email_ph": `you@company.com`,
       "contact.subject_label": `Subject`,
-      "contact.subject_ph": `Embedded role / freelance / chat…`,
+      "contact.subject_ph": `Internship / apprenticeship / freelance…`,
       "contact.msg_label": `Message`,
       "contact.msg_ph": `Tell me about the role or the build…`,
       "contact.send": `Send message`,
       "footer.credit": `designed &amp; built by S. Ahrikenchikh`,
-      "footer.loc": `Algeria · remote · EU`,
+      "footer.loc": `Paris · France · Remote`,
       "modal.eyebrow": `// welcome · bienvenue`,
       "modal.title": `Choose your language`,
       "modal.sub": `Pick a language to continue`,
       "modal.en_note": `Continue in English`,
-      "modal.fr_note": `Continue in French`,
+      "modal.fr_note": `Continuer en français`,
       "form.fill": `Please fill in name, email, and message.`,
       "form.email": `That email looks off. Double-check it?`,
       "form.ok": `Opening your email client… talk soon!`,
-      "form.blocked": `Email me directly at Berbersoft@gmail.com form handoff blocked.`
+      "form.blocked": `Email me directly at berbersoft@gmail.com (form handoff blocked).`
     },
     fr: {
       "nav.profile": `Profil`,
@@ -3680,24 +3808,24 @@ section { transition: opacity 0.3s ease-in-out; }
       "hero.cv_en": `CV Anglais`,
       "hero.cv_fr": `CV Français`,
       "hero.based": `Basé à`,
-      "hero.loc": `Tizi Ouzou, Algérie`,
+      "hero.loc": `Paris, France`,
       "hero.open": `Ouvert à`,
-      "hero.mobility": `UE · Télétravail · Relocalisation`,
+      "hero.mobility": `Stage · Alternance · Télétravail`,
       "hero.email": `Email`,
       "hero.hint": `faites défiler pour explorer · glissez la scène pour la faire pivoter`,
       "about.eyebrow": `À propos`,
       "about.title": `Ingénieur de formation, créateur de nature.`,
-      "about.p1": `Je suis titulaire d'un <strong>Master en Électronique des Systèmes Intégrés</strong> de l'UMMTO, Algérie reconnu au <strong>Niveau 7 du Cadre européen des certifications</strong> via un certificat ENIC-NARIC. Mes domaines de prédilection sont les <strong>systèmes embarqués, l'IA embarquée et l'IoT</strong>.`,
-      "about.p2": `J'ai mené des projets pratiques couvrant les microcontrôleurs, la vision par ordinateur, le développement Android natif et l'apprentissage automatique pour la traduction en temps réel du langage des signes et le suivi de systèmes physiques. J'aime le travail qui touche à la fois au silicium et au logiciel les contraintes rendent le design plus affûté.`,
+      "about.p1": `Je suis titulaire d'un <strong>Master en Électronique des Systèmes Embarqués</strong> de l'UMMTO (Algérie), reconnu au <strong>Niveau 7 du Cadre européen des certifications</strong> via ENIC-NARIC. Je démarre mon <strong>Mastère 1 Développement mobile et objets connectés à l'ESGI Paris</strong> en janvier 2027.`,
+      "about.p2": `J'ai réalisé des projets concrets mêlant microcontrôleurs, vision par ordinateur, applications Android natives et plateformes web temps réel. J'aime les projets qui touchent au matériel comme au logiciel.`,
       "about.age_k": `Âge`,
       "about.loc_k": `Localisation`,
-      "about.loc_v": `Village d'Abizar, Tizi Ouzou`,
+      "about.loc_v": `Paris, France`,
       "about.email_k": `Email`,
       "about.phone_k": `Téléphone`,
       "about.status_k": `Statut`,
-      "about.status_v": `Ouvert aux opportunités`,
+      "about.status_v": `Recherche stage ou alternance`,
       "about.mob_k": `Mobilité`,
-      "about.mob_v": `UE · Télétravail · Relocalisation`,
+      "about.mob_v": `Paris · Île-de-France · Télétravail`,
       "skills.eyebrow": `Pile technologique`,
       "skills.title": `Boîte à outils technique`,
       "skills.tag": `// quatre domaines, un flux de travail`,
@@ -3733,6 +3861,17 @@ section { transition: opacity 0.3s ease-in-out; }
       "p2.m1": `précision capteur`,
       "p2.m2": `contrôle PWM`,
       "p2.m3": `erreur de vitesse`,
+      "p3.type": `Projet personnel`,
+      "p3.title": `FISHAO Reborn (Jeu web multijoueur)`,
+      "p3.org": `Jeu de pêche en temps réel sur navigateur et mobile`,
+      "p3.d1": `Jeu de pêche multijoueur temps réel sur navigateur desktop et mobile, développé en Node.js, JavaScript (ES Modules), HTML5 Canvas et Python sur VPS Linux.`,
+      "p3.d2": `Démo en ligne disponible sur <a href="https://fishao.site" target="_blank" rel="noopener noreferrer" style="color: var(--accent-bright); text-decoration: underline;">fishao.site</a>.`,
+      "p3.cta": `Jouer à la démo`,
+      "p4.type": `Applications Android personnelles`,
+      "p4.title": `Setti &amp; SoraniFrenchApp`,
+      "p4.org": `Applications Kotlin natives pour l'accessibilité et l'apprentissage`,
+      "p4.d1": `<strong>Setti :</strong> application Android (Kotlin, Jetpack Compose) d'assistance vocale et de rappel d'hydratation pour seniors.`,
+      "p4.d2": `<strong>SoraniFrenchApp :</strong> application Android hors ligne (Kotlin) d'apprentissage du français pour locuteurs kurde sorani.`,
       "p2.type": `Projet de licence`,
       "p2.title": `Station Météorologique Connectée &amp; Contrôle de Vitesse Moteur`,
       "p2.org": `UMMTO capteurs autonomes + contrôle temps réel`,
@@ -3740,39 +3879,42 @@ section { transition: opacity 0.3s ease-in-out; }
       "p2.d2": `Modélisation et implémentation d'un système de contrôle de servo sur <strong>Arduino</strong> avec capteur de vitesse et <strong>contrôleur PWM</strong> pour maintenir une vitesse constante sous des charges variables.`,
       "edu.eyebrow": `Formation`,
       "edu.title": `Parcours académique`,
-      "edu.master": `Master Électronique des Systèmes Intégrés`,
+      "edu.span": `// 2020 à 2027`,
+      "edu.esgi": `Mastère 1 Développement mobile et objets connectés`,
+      "edu.esgi_sub": `École Supérieure de Génie Informatique (ESGI), Paris, France (rentrée janvier 2027)`,
+      "edu.master": `Master Électronique des Systèmes Embarqués`,
       "edu.univ": `Université Mouloud Mammeri de Tizi Ouzou (UMMTO), Algérie`,
       "edu.note": `Certificat de comparabilité ENIC-NARIC : <strong>Niveau 7 (Master)</strong> du Cadre européen des certifications, donnant accès aux études doctorales et au marché du travail dans le domaine. Le projet de master a obtenu 19/20 et a reçu le label national "Projet Innovant".`,
       "edu.bachelor": `Licence Électronique`,
       "edu.bac": `Baccalauréat Mathématiques`,
-      "edu.school": `Lycée Frère Aitbata, Timizart`,
+      "edu.school": `Lycée Frère Atabeta, Timizart`,
       "info.eyebrow": `Langues &amp; mobilité`,
       "info.title": `Où je peux travailler et comment je parle.`,
       "info.languages": `Langues`,
       "info.native": `Natif`,
       "info.proficient": `Compétent`,
       "info.mobility": `Mobilité`,
-      "info.mobility_desc": `Ouvert à la relocalisation en <strong>Europe</strong> France, Allemagne, Pays-Bas et autres États membres de l'UE. À l'aise pour accomplir les procédures nécessaires de visa et de permis de résidence. Aussi ouvert aux rôles <strong>entièrement à distance</strong>.`,
+      "info.mobility_desc": `Basé à <strong>Paris, France</strong> dès janvier 2027. Disponible pour un <strong>stage, une alternance ou du télétravail</strong> en France et en <strong>Europe</strong>.`,
       "contact.eyebrow": `Contact`,
       "contact.title": `Construisons quelque chose ensemble.`,
-      "contact.left_title": `Ouvert aux rôles embarqué, IA embarquée et IoT.`,
-      "contact.left_desc": `Que vous ayez un poste, un projet freelance, ou que vous vouliez simplement discuter d'un microcontrôleur que vous ne pouvez pas faire fonctionner envoyez-moi un message. Je réponds généralement dans les 24 heures.`,
+      "contact.left_title": `Disponible pour un stage, une alternance ou une mission.`,
+      "contact.left_desc": `Que vous ayez un poste, un projet freelance ou simplement envie d'échanger sur un projet embarqué, web ou mobile, envoyez-moi un message. Je réponds généralement sous 24 heures.`,
       "contact.email_label": `Email`,
       "contact.phone_label": `Téléphone`,
       "contact.web_label": `Web`,
       "contact.loc_label": `Localisation`,
-      "contact.loc_val": `Village d'Abizar, Tizi Ouzou, Algérie`,
+      "contact.loc_val": `Boulevard du Montparnasse, Paris, France`,
       "contact.name_label": `Nom`,
       "contact.name_ph": `Votre nom`,
       "contact.email_label2": `Email`,
       "contact.email_ph": `vous@entreprise.com`,
       "contact.subject_label": `Sujet`,
-      "contact.subject_ph": `Rôle embarqué / freelance / discussion…`,
+      "contact.subject_ph": `Stage / alternance / freelance…`,
       "contact.msg_label": `Message`,
       "contact.msg_ph": `Parlez-moi du rôle ou du projet…`,
       "contact.send": `Envoyer le message`,
       "footer.credit": `conçu &amp; construit par S. Ahrikenchikh`,
-      "footer.loc": `Algérie · télétravail · UE`,
+      "footer.loc": `Paris · France · Télétravail`,
       "modal.eyebrow": `// bienvenue · welcome`,
       "modal.title": `Choisissez votre langue`,
       "modal.sub": `Choisissez une langue pour continuer`,
@@ -3781,7 +3923,7 @@ section { transition: opacity 0.3s ease-in-out; }
       "form.fill": `Veuillez remplir le nom, l'email et le message.`,
       "form.email": `Cet email semble incorrect. Vérifiez-le ?`,
       "form.ok": `Ouverture de votre client email… à bientôt !`,
-      "form.blocked": `Envoyez-moi un email directement à Berbersoft@gmail.com transfert de formulaire bloqué.`
+      "form.blocked": `Envoyez-moi un email directement à berbersoft@gmail.com (transfert bloqué).`
     }
   };
 
@@ -4111,7 +4253,8 @@ section { transition: opacity 0.3s ease-in-out; }
     // the decoys and back to the target a glitchy slot-machine swap.
     function build(link) {
       if (link.querySelector('.rls-box')) return; // already letter-swapped
-      var text = link.textContent;
+      var text = link.textContent.trim();
+      link.setAttribute('aria-label', text);
       var frag = document.createDocumentFragment();
       var idx = 0;
       for (var i = 0; i < text.length; i++) {
@@ -4119,6 +4262,7 @@ section { transition: opacity 0.3s ease-in-out; }
         if (ch === ' ') { frag.appendChild(document.createTextNode(' ')); idx++; continue; }
         var box = document.createElement('span');
         box.className = 'rls-box';
+        box.setAttribute('aria-hidden', 'true');
         box.setAttribute('data-ch', ch);
         box.style.setProperty('--i', idx);
         box.style.setProperty('--stack', DECOYS + 1);
@@ -4137,6 +4281,7 @@ section { transition: opacity 0.3s ease-in-out; }
         }
         var bottom = document.createElement('span');
         bottom.className = 'rls-it';
+        bottom.setAttribute('aria-hidden', 'true');
         bottom.textContent = ch;
         stack.appendChild(bottom);
         box.appendChild(stack);
@@ -4217,15 +4362,37 @@ section { transition: opacity 0.3s ease-in-out; }
 </a>
 
 <script>
-  // Show contact CTA after scrolling past hero
+  // Show contact CTA after scrolling past hero, hide when contact section is visible
   const contactCta = document.getElementById('contactCta');
   const heroSection = document.getElementById('hero');
-  if (contactCta && heroSection) {
-    window.addEventListener('scroll', () => {
-      const pastHero = window.scrollY > heroSection.offsetHeight;
-      contactCta.classList.toggle('show', pastHero);
-    }, { passive: true });
+  const contactSection = document.getElementById('contact');
+  let contactVisible = false;
+  function updateContactCta() {
+    if (!contactCta || !heroSection) return;
+    const pastHero = window.scrollY > heroSection.offsetHeight;
+    contactCta.classList.toggle('show', pastHero && !contactVisible);
   }
+  if (contactCta && heroSection) {
+    window.addEventListener('scroll', updateContactCta, { passive: true });
+    if (contactSection && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function(entries) {
+        contactVisible = entries[0].isIntersecting;
+        updateContactCta();
+      }, { threshold: 0.12 }).observe(contactSection);
+    }
+  }
+  // Toggle "Read more" / "Read less" (EN/FR) on project <details>
+  document.querySelectorAll('.project-more-wrap').forEach(function(det) {
+    const sum = det.querySelector('summary');
+    if (!sum) return;
+    function syncLabel() {
+      const lang = document.documentElement.getAttribute('lang') === 'fr' ? 'fr' : 'en';
+      sum.textContent = det.open
+        ? (lang === 'fr' ? 'Lire moins' : 'Read less')
+        : (lang === 'fr' ? 'Lire plus' : 'Read more');
+    }
+    det.addEventListener('toggle', syncLabel);
+  });
 </script>
 
 <!-- ====== FEATURE 1: COPY EMAIL BUTTON ====== -->
@@ -4235,7 +4402,7 @@ document.addEventListener('DOMContentLoaded', function() {
   if (copyEmailBtn) {
     copyEmailBtn.addEventListener('click', function(e) {
       e.preventDefault();
-      const email = 'Berbersoft@gmail.com';
+      const email = 'berbersoft@gmail.com';
 
       // Copy to clipboard
       navigator.clipboard.writeText(email).then(function() {
