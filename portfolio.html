@@ -1,4 +1,4 @@
-﻿﻿﻿﻿<!DOCTYPE html>
+﻿﻿﻿﻿﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -995,6 +995,41 @@
     box-shadow: 0 12px 30px rgba(0,0,0,0.55);
   }
   .shot-notif img { display: block; width: 100%; height: auto; }
+  .shot-browser-stack {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 390px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px 8px;
+  }
+  .shot-browser {
+    border-radius: 14px;
+    overflow: hidden;
+    background: #100e17;
+    border: 1px solid rgba(255,255,255,0.12);
+    box-shadow: 0 18px 40px rgba(0,0,0,0.58), 0 0 24px var(--glow-color, rgba(154,138,251,.14));
+    transition: transform .35s var(--ease);
+  }
+  .shot-browser:hover { transform: translateY(-3px); }
+  .shot-browser-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 11px;
+    background: #181524;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .shot-browser-bar span.b-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+  .shot-browser-bar span.b-url {
+    margin-left: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9.5px;
+    color: var(--text-dim);
+  }
+  .shot-browser img { display: block; width: 100%; height: auto; }
   @media (max-width: 480px) {
     .shot-phone { width: 172px; }
     .shot-duo .shot-phone { width: 122px; }
@@ -2354,26 +2389,22 @@ section { transition: opacity 0.3s ease-in-out; }
             <a class="btn btn-solid" href="https://fishao.site" target="_blank" rel="noopener noreferrer" style="padding: 8px 16px; font-size: 12.5px;" data-i18n="p3.cta">Play live demo</a>
           </div>
         </div>
-        <div class="project-visual" style="--glow-color: rgba(154,138,251,.16);">
+        <div class="project-visual" style="--glow-color: rgba(154,138,251,.2);">
           <div class="glow"></div>
-          <svg viewBox="0 0 340 240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <rect x="24" y="24" width="292" height="192" rx="14" fill="#101521" stroke="#2c334a" stroke-width="1.5"/>
-            <rect x="24" y="24" width="292" height="30" rx="14" fill="#161d2e"/>
-            <circle cx="44" cy="39" r="4" fill="#e87a6e"/>
-            <circle cx="58" cy="39" r="4" fill="#d4a262"/>
-            <circle cx="72" cy="39" r="4" fill="#7fd9c4"/>
-            <text x="170" y="42" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#a49db5">fishao.site</text>
-            <path d="M24 148 Q95 128 170 148 T316 148 L316 202 Q316 216 302 216 L38 216 Q24 216 24 202 Z" fill="#14293d"/>
-            <path d="M24 166 Q100 152 170 168 T316 164" fill="none" stroke="#7fd9c4" stroke-width="1.5" opacity=".5"/>
-            <path d="M24 186 Q110 174 190 188 T316 184" fill="none" stroke="#9a8afb" stroke-width="1.5" opacity=".4"/>
-            <line x1="210" y1="74" x2="152" y2="146" stroke="#c2bcd2" stroke-width="1.5"/>
-            <circle cx="152" cy="146" r="5" fill="#e87a6e"/>
-            <path d="M98 178 Q118 164 138 178 Q118 192 98 178 Z" fill="#7fd9c4" opacity=".85"/>
-            <polygon points="136,178 148,170 148,186" fill="#7fd9c4" opacity=".85"/>
-            <circle cx="109" cy="176" r="2" fill="#0a0d10"/>
-            <text x="48" y="88" font-family="JetBrains Mono, monospace" font-size="10" fill="#9a8afb">ONLINE · LIVE</text>
-            <text x="48" y="106" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#a49db5">HTML5 Canvas + SSE</text>
-          </svg>
+          <div class="shot-browser-stack">
+            <div class="shot-browser">
+              <div class="shot-browser-bar">
+                <span class="b-dot" style="background:#e87a6e;"></span>
+                <span class="b-dot" style="background:#d4a262;"></span>
+                <span class="b-dot" style="background:#7fd9c4;"></span>
+                <span class="b-url">fishao.site</span>
+              </div>
+              <img src="./public/projects/fishao-gameplay.jpg" alt="FISHAO Reborn live multiplayer gameplay screenshot" loading="lazy">
+            </div>
+            <div class="shot-browser">
+              <img src="./public/projects/fishao-map.jpg" alt="FISHAO Reborn world map with 253 players online" loading="lazy">
+            </div>
+          </div>
         </div>
       </article>
 
