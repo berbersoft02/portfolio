@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+﻿﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,7 +14,11 @@
 <meta property="og:title" content="Said Ahrikenchikh Embedded Systems Engineer">
 <meta property="og:description" content="Graduate embedded systems engineer building at the intersection of hardware, embedded AI and mobile.">
 <meta property="og:url" content="https://berbersoft02-portfolio.vercel.app/">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://berbersoft02-portfolio.vercel.app/public/og-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://berbersoft02-portfolio.vercel.app/public/og-preview.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23000000'/%3E%3Crect x='10' y='10' width='44' height='44' rx='4' fill='none' stroke='%239a8afb' stroke-width='3'/%3E%3Cpath d='M22 44l8-22h4l8 22h-6l-5-12-5 12z' fill='%23b8abff'/%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Nohemi:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">
@@ -532,11 +536,15 @@
   }
 
   .hero-hint{
-    position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%);
+    position: absolute; bottom: 26px; left: 50%; transform: translateX(-50%);
     z-index: 2; text-align: center;
+    width: calc(100% - 32px);
     font-family: 'JetBrains Mono', monospace;
-    font-size: 11px; letter-spacing: .15em; text-transform: uppercase;
+    font-size: 11px; letter-spacing: .12em; text-transform: uppercase;
     color: var(--text-dim);
+  }
+  @media (max-width: 780px){
+    .hero-hint{ font-size: 10px; letter-spacing: .08em; }
   }
   .hero-hint .arrow{display: inline-block; animation: bob 1.6s ease-in-out infinite;}
   @keyframes bob{
@@ -1373,13 +1381,14 @@
   #hero-3d { display: none !important; }
   .hero-fallback {
     display: block !important;
+    position: absolute;
+    inset: 0;
     width: 100%;
-    height: 300px;
-    background: linear-gradient(135deg, #0a0e16 0%, #1a1040 50%, #0a0e16 100%);
-    border-radius: 12px;
-    position: relative;
+    height: 100%;
+    background: linear-gradient(135deg, #05050a 0%, #140c2e 50%, #05050a 100%);
+    border-radius: 0;
     overflow: hidden;
-    margin-top: 20px;
+    margin-top: 0;
   }
   .hero-fallback::after {
     content: '';
@@ -1788,7 +1797,7 @@ section { transition: opacity 0.3s ease-in-out; }
       <div class="hero-content">
         <div class="hero-status reveal">
           <span class="pulse"></span>
-          <span data-i18n="hero.status">Available · Embedded · Embedded AI · IoT</span>
+          <span data-i18n="hero.status">Paris · Internship / Apprenticeship · Jan 2027</span>
         </div>
 
         <div class="hero-kicker reveal" style="--d:.05s">
@@ -2048,6 +2057,9 @@ section { transition: opacity 0.3s ease-in-out; }
           <div class="project-badge">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
             <span data-i18n="p1.badge">Innovative Project · Nov 2025</span>
+          </div>
+          <div style="margin-top: 14px;">
+            <a class="btn" href="https://github.com/berbersoft02/Traducteursignestext" target="_blank" rel="noopener noreferrer" style="padding: 8px 14px; font-size: 12px;">GitHub: Traducteursignestext</a>
           </div>
         </div>
 
@@ -3688,7 +3700,7 @@ section { transition: opacity 0.3s ease-in-out; }
       "nav.languages": `Languages`,
       "nav.contact": `Contact`,
       "nav.cv": `CV`,
-      "hero.status": `Available · Embedded · Embedded AI · IoT`,
+      "hero.status": `Paris · Internship / Apprenticeship · Jan 2027`,
       "hero.kicker": `master's · UMMTO`,
       "hero.title": `<span style="font-weight: 800; color: var(--text); text-shadow: 0 0 40px rgba(154, 138, 251, 0.5);">Embedded Systems<br>Electronics</span><br>\n          <span class="gradient-text">Engineer</span> &amp; <span class="gradient-text">Innovator.</span>`,
       "hero.sub": `Architecting embedded systems, on-device AI &amp; real-time IoT. Bare-metal microcontroller firmware, computer vision, web and mobile apps.`,
@@ -3822,7 +3834,7 @@ section { transition: opacity 0.3s ease-in-out; }
       "nav.languages": `Langues`,
       "nav.contact": `Contact`,
       "nav.cv": `CV`,
-      "hero.status": `Disponible · Embarqué · IA Embarquée · IoT`,
+      "hero.status": `Paris · Stage / Alternance · Janv. 2027`,
       "hero.kicker": `master · UMMTO`,
       "hero.title": `<span style="font-weight: 800; color: var(--text); text-shadow: 0 0 40px rgba(154, 138, 251, 0.5);">Systèmes Embarqués<br>Électronique</span><br>\n          <span class="accent">Ingénieur</span> &amp; <span class="grad">Innovateur.</span>`,
       "hero.sub": `Conception de systèmes embarqués, IA sur appareil &amp; IoT temps réel. Firmware de microcontrôleurs bare-metal, vision par ordinateur, IA et applications mobiles.`,
