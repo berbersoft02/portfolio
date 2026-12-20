@@ -1,4 +1,4 @@
-﻿﻿<!DOCTYPE html>
+﻿﻿﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -508,7 +508,9 @@
   }
   .bg-overlay{
     position: absolute; inset: 0;
-    background: transparent;
+    background:
+      linear-gradient(90deg, rgba(5,5,10,0.92) 0%, rgba(5,5,10,0.74) 36%, rgba(5,5,10,0.14) 64%, rgba(5,5,10,0.08) 100%),
+      linear-gradient(180deg, rgba(5,5,10,0.35) 0%, rgba(5,5,10,0) 20%, rgba(5,5,10,0) 78%, rgba(5,5,10,0.85) 100%);
     pointer-events: none;
   }
   .board-assembly{ display: none; }
@@ -2642,18 +2644,9 @@ section { transition: opacity 0.3s ease-in-out; }
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
 </button>
 
-<!-- Three.js, GLTFLoader & User 3D Model Asset (UMD build) for the hero 3D scene.
-     Loaded locally so the page works 100% offline, on file:// URLs, and over web servers. -->
-<script src="./three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/DRACOLoader.js"></script>
-<script src="./GLTFLoader.js"></script>
-<script src="./said_model.js"></script>
+<!-- Three.js, GLTFLoader & 3D Model loaded dynamically on desktop (> 768px) so mobile stays fast -->
 <script>
-/* ================================================================
-   HERO 3D SCENE uses Three.js loaded as a UMD global
-   Parses user's exact 3D board model (said.glb / said_model.js) with golden underglow
-   ================================================================ */
-(function () {
+window.__initHero3D = function () {
   const canvas = document.getElementById('hero-3d');
   if (!canvas) return;
   if (typeof THREE === 'undefined') {
@@ -2670,15 +2663,16 @@ section { transition: opacity 0.3s ease-in-out; }
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.setClearColor(0x000000, 0);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.2;
+  renderer.toneMappingExposure = 1.5;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(38, window.innerWidth / window.innerHeight, 0.1, 200);
-  camera.position.set(0, 3.2, 5.5);
-  camera.lookAt(0, 0.1, 0);
+  const heroXOffset = window.innerWidth > 1080 ? -1.45 : (window.innerWidth > 768 ? -0.95 : 0);
+  const camera = new THREE.PerspectiveCamera(36, window.innerWidth / window.innerHeight, 0.1, 200);
+  camera.position.set(heroXOffset, 2.75, 5.95);
+  camera.lookAt(heroXOffset, 0.12, 0);
 
   function fit() {
     const w = window.innerWidth;
@@ -2926,14 +2920,24 @@ section { transition: opacity 0.3s ease-in-out; }
           node.geometry.computeVertexNormals();
         }
         if (node.material) {
-          // Preserve original Substance 3D Painter texture maps (baseColor, normalMap, roughness/metallic)
+          // Lift metallic PCB materials so they stay crisp & readable without an HDR envMap
           node.material.side = THREE.DoubleSide;
-          node.material.needsUpdate = true;
-
           if (node.material.map) {
-            // Keep full authentic texture colors from Substance 3D Painter
             node.material.color.setHex(0xffffff);
+          } else if (node.material.color) {
+            node.material.color.multiplyScalar(1.35);
           }
+          if (typeof node.material.metalness === 'number') {
+            node.material.metalness = Math.min(node.material.metalness, 0.35);
+          }
+          if (typeof node.material.roughness === 'number') {
+            node.material.roughness = Math.max(node.material.roughness, 0.48);
+          }
+          if (node.material.emissive && !node.material.emissiveMap) {
+            node.material.emissive.setHex(0x1f1b38);
+            node.material.emissiveIntensity = 0.55;
+          }
+          node.material.needsUpdate = true;
         }
       }
     });
@@ -3211,16 +3215,16 @@ section { transition: opacity 0.3s ease-in-out; }
   ].join('\n');
 
   const skillBadges = [];
-  const skillRadius = 3.6;
+  const skillRadius = 2.25;
   skillDefs.forEach(function (s, i) {
     const angle = (i / skillDefs.length) * Math.PI * 2;
     const x = Math.cos(angle) * skillRadius;
     const z = Math.sin(angle) * skillRadius;
-    const y = 0.3 + Math.sin(i * 1.5) * 0.55;
+    const y = 0.32 + Math.sin(i * 1.5) * 0.42;
 
     const tex = makeSkillBadgeTexture(s);
-    const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, opacity: 0.9, side: THREE.DoubleSide });
-    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(0.85, 0.425), mat);
+    const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, opacity: 0.72, side: THREE.DoubleSide });
+    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(0.60, 0.30), mat);
     mesh.position.set(x, y, z);
     mesh.lookAt(camera.position.x, y, camera.position.z);
 
@@ -3232,7 +3236,7 @@ section { transition: opacity 0.3s ease-in-out; }
       depthWrite: false,
       side: THREE.DoubleSide
     });
-    const beamMesh = new THREE.Mesh(new THREE.PlaneGeometry(0.85, 0.425), beamMat);
+    const beamMesh = new THREE.Mesh(new THREE.PlaneGeometry(0.60, 0.30), beamMat);
     beamMesh.renderOrder = 1;
     mesh.add(beamMesh);
 
@@ -3332,6 +3336,7 @@ section { transition: opacity 0.3s ease-in-out; }
       const pl = new THREE.PointLight(color, 0.35, 3.5);
       group.add(pl);
     }
+    group.scale.setScalar(0.35);
     scene.add(group);
     floatingOrbs.push(group);
   }
@@ -3372,14 +3377,14 @@ section { transition: opacity 0.3s ease-in-out; }
 
   /* ---------- camera keyframes for scroll ---------- */
   const cameraKeyframes = [
-    { pct: 0.0, pos: new THREE.Vector3(0, 3.2, 5.5), look: new THREE.Vector3(0, 0.1, 0) },
-    { pct: 0.35, pos: new THREE.Vector3(1.8, 2.2, 4.0), look: new THREE.Vector3(0.3, 0.2, 0) },
-    { pct: 0.7, pos: new THREE.Vector3(-1.6, 3.6, 2.0), look: new THREE.Vector3(0, 0.1, 0) },
-    { pct: 1.0, pos: new THREE.Vector3(0, 1.3, 2.6), look: new THREE.Vector3(0, 0.2, 0) }
+    { pct: 0.0, pos: new THREE.Vector3(heroXOffset, 2.75, 5.95), look: new THREE.Vector3(heroXOffset, 0.12, 0) },
+    { pct: 0.35, pos: new THREE.Vector3(heroXOffset * 0.5 + 0.9, 2.2, 4.4), look: new THREE.Vector3(heroXOffset * 0.4, 0.2, 0) },
+    { pct: 0.7, pos: new THREE.Vector3(-1.2, 3.2, 2.8), look: new THREE.Vector3(0, 0.1, 0) },
+    { pct: 1.0, pos: new THREE.Vector3(0, 1.4, 3.0), look: new THREE.Vector3(0, 0.2, 0) }
   ];
 
-  const currentCamPos = new THREE.Vector3(0, 3.2, 5.5);
-  const currentCamLook = new THREE.Vector3(0, 0.1, 0);
+  const currentCamPos = new THREE.Vector3(heroXOffset, 2.75, 5.95);
+  const currentCamLook = new THREE.Vector3(heroXOffset, 0.12, 0);
 
   function getScrollKeyframe(pct) {
     if (pct <= cameraKeyframes[0].pct) return { pos: cameraKeyframes[0].pos.clone(), look: cameraKeyframes[0].look.clone() };
@@ -3492,7 +3497,7 @@ section { transition: opacity 0.3s ease-in-out; }
       o.position.z = Math.sin(ang) * u.radius;
       o.position.y = u.baseY + Math.sin(t * u.bobSpeed + u.phase) * u.bobAmp;
       o.rotation.y = t * 0.3;
-      o.children[1].material.opacity = 0.55 + Math.sin(t * 1.2 + u.phase) * 0.2;
+      o.children[1].material.opacity = 0.22 + Math.sin(t * 1.2 + u.phase) * 0.08;
     });
 
     renderer.render(scene, camera);
@@ -3504,7 +3509,37 @@ section { transition: opacity 0.3s ease-in-out; }
   } else {
     tick();
   }
-})();
+};
+
+// Load heavy 3D assets ONLY on desktop (> 768px) after first paint
+if (window.innerWidth > 768) {
+  (function() {
+    var scripts = [
+      './three.min.js',
+      'https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/DRACOLoader.js',
+      './GLTFLoader.js',
+      './said_model.js'
+    ];
+    function loadNext(i) {
+      if (i >= scripts.length) {
+        if (typeof window.__initHero3D === 'function') window.__initHero3D();
+        return;
+      }
+      var s = document.createElement('script');
+      s.src = scripts[i];
+      s.async = false;
+      s.onload = function() { loadNext(i + 1); };
+      s.onerror = function() { loadNext(i + 1); };
+      document.body.appendChild(s);
+    }
+    function start() { loadNext(0); }
+    if ('requestIdleCallback' in window) {
+      requestIdleCallback(start, { timeout: 600 });
+    } else {
+      setTimeout(start, 80);
+    }
+  })();
+}
 </script>
 
 
